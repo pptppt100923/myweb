@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>未知应用安装</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: #f6f6f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .hidden { display: none; }
+
+        /* 本地图标 + 绝对居中 */
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 28px;
+            margin: 0 auto 20px;
+            background: url("/myweb/icon.png") center/cover no-repeat;
+            display: block;
+        }
+        .app-name {
+            font-size: 26px;
+            color: #111;
+            margin-bottom: 6px;
+            text-align: center;
+            width: 100%;
+        }
+        .install-source {
+            font-size: 17px;
+            color: #777;
+            margin-bottom: 35px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* 风险标题 整体完全居中 */
+        .risk-wrap {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .risk-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .risk-icon {
+            width: 38px;
+            height: 38px;
+            background: #ff3b30;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+        }
+        .risk-title {
+            font-size: 22px;
+            color: #111;
+            font-weight: 500;
+        }
+        .risk-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        .risk-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 22px;
+            width: 100%;
+            max-width: 480px;
+            margin-bottom: 25px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .risk-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #222;
+            text-align: center;
+        }
+        .risk-card p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 480px;
+            margin-bottom: 30px;
+            margin-left: auto;
+            margin-right: auto;
+            justify-content: center;
+        }
+        .checkbox {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: #007aff;
+            color: #fff;
+            display: grid;
+            place-items: center;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px 0;
+            border: none;
+            border-radius: 26px;
+            font-size: 17px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-gray {
+            background: #e8e8eb;
+            color: #007aff;
+        }
+        .btn-blue {
+            background: #007aff;
+            color: #fff;
+        }
+
+        /* 密码弹窗 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal {
+            width: 100%;
+            max-width: 300px;
+            background: #fff;
+            border-radius: 28px;
+            padding: 24px 20px;
+            margin: 0 auto;
+        }
+        .modal-title {
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 24px;
+            color: #111;
+        }
+        .pwd-box-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .pwd-dot {
+            width: 20px;
+            height: 20px;
+            border: 1.2px solid #000;
+            border-radius: 50%;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+        .pwd-dot.active {
+            background-color: #000;
+            border-color: #000;
+        }
+        .real-pwd-input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .modal-single-btn {
+            width: 100%;
+            text-align: center;
+            padding: 10px 0 5px;
+        }
+        .cancel-text-btn {
+            background: transparent;
+            border: none;
+            color: #007aff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* 安装中 */
+        .installing-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .loading-gif {
+            width: 20px;
+            height: 20px;
+            background: url("/myweb/loading.gif") center/contain no-repeat;
+        }
+        .status-text {
+            font-size: 19px;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        /* 安装成功 */
+        .success-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            margin-bottom: 60px;
+        }
+        .success-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #34c759;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 16px;
+        }
+        .bottom-buttons {
+            position: fixed;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .bottom-btn {
+            padding: 14px 40px;
+            border-radius: 26px;
+            border: none;
+            font-size: 17px;
+            cursor: pointer;
+            background: #e8e8eb;
+            color: #007aff;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 第一页：未知应用风险页 -->
+<div id="page1">
+    <div class="app-icon"></div>
+    <div class="app-name">扣子</div>
+    <div class="install-source">安装来源：浏览器</div>
+
+    <!-- 风险提示 全部居中 -->
+    <div class="risk-wrap">
+        <div class="risk-header">
+            <div class="risk-icon">!</div>
+            <div class="risk-title">发现未知应用</div>
+        </div>
+        <div class="risk-subtitle">该应用未备案</div>
+    </div>
+
+    <div class="risk-card">
+        <h3>风险详情</h3>
+        <p>未查到此应用备案信息，来源未知，继续安装需要验证锁屏密码。</p>
+    </div>
+
+    <div class="checkbox-container">
+        <div class="checkbox">✓</div>
+        <span>已了解此应用存在风险</span>
+    </div>
+
+    <div class="button-group">
+        <button class="btn btn-gray">查找类似应用</button>
+        <button class="btn btn-blue" id="goPwd">仍然安装</button>
+        <button class="btn btn-gray">取消</button>
+    </div>
+</div>
+
+<!-- 第二页：安装中 -->
+<div id="page2" class="hidden">
+    <div class="app-icon"></div>
+    <div class="app-name">软件名称</div>
+    <div class="install-source">安装来源：浏览器</div>
+
+    <div class="installing-status">
+        <div class="loading-gif"></div>
+        <div class="status-text">正在安装...</div>
+    </div>
+</div>
+
+<!-- 第三页：安装成功 -->
+<div id="page3" class="hidden">
+    <div class="app-icon"></div>
+    <div class="app-name">软件名称</div>
+    <div class="install-source">安装来源：浏览器</div>
+
+    <div class="success-status">
+        <div class="success-icon">✓</div>
+        <div class="status-text">安装成功</div>
+    </div>
+
+    <div class="bottom-buttons">
+        <button class="bottom-btn">完成</button>
+        <button class="bottom-btn">探索更多精彩内容</button>
+    </div>
+</div>
+
+<!-- 密码弹窗 -->
+<div class="modal-overlay" id="pwdModal">
+    <div class="modal">
+        <div class="modal-title">请输入锁屏密码</div>
+        <div class="pwd-box-wrap">
+            <div class="pwd-dot"></div>
+            <div class="pwd-dot"></div>
+            <div class="pwd-dot"></div>
+            <div class="pwd-dot"></div>
+            <div class="pwd-dot"></div>
+            <div class="pwd-dot"></div>
+        </div>
+        <input type="number" class="real-pwd-input" id="pwdInput" maxlength="6" inputmode="numeric">
+        <div class="modal-single-btn">
+            <button class="cancel-text-btn" id="closePwd">取消</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+const page3 = document.getElementById('page3');
+const goPwd = document.getElementById('goPwd');
+const pwdModal = document.getElementById('pwdModal');
+const closePwd = document.getElementById('closePwd');
+const pwdInput = document.getElementById('pwdInput');
+const dots = document.querySelectorAll('.pwd-dot');
+
+goPwd.onclick = () => {
+    pwdModal.style.display = 'flex';
+    setTimeout(()=>pwdInput.focus(),100);
+};
+
+closePwd.onclick = () => {
+    pwdModal.style.display = 'none';
+    pwdInput.value = '';
+    dots.forEach(d=>d.classList.remove('active'));
+};
+
+pwdInput.oninput = ()=>{
+    let len = pwdInput.value.length;
+    dots.forEach((d,i)=>{
+        i < len ? d.classList.add('active') : d.classList.remove('active');
+    });
+
+    if(len >= 6){
+        setTimeout(()=>{
+            pwdModal.style.display = 'none';
+            page1.classList.add('hidden');
+            page2.classList.remove('hidden');
+            setTimeout(()=>{
+                page2.classList.add('hidden');
+                page3.classList.remove('hidden');
+            },3000);
+        },200);
+    }
+};
+</script>
+
+</body>
+</html>
