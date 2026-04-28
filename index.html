@@ -19,9 +19,10 @@
             align-items: center;
             padding: 40px 20px;
         }
-        .hidden { display: none; }
+        .hidden {
+            display: none !important;
+        }
 
-        /* 本地图标 + 绝对居中 */
         .app-icon {
             width: 120px;
             height: 120px;
@@ -35,17 +36,13 @@
             color: #111;
             margin-bottom: 6px;
             text-align: center;
-            width: 100%;
         }
         .install-source {
             font-size: 17px;
             color: #777;
             margin-bottom: 35px;
             text-align: center;
-            width: 100%;
         }
-
-        /* 风险标题 整体完全居中 */
         .risk-wrap {
             width: 100%;
             display: flex;
@@ -81,39 +78,32 @@
             margin-top: 6px;
             text-align: center;
         }
-
         .risk-card {
             background: #fff;
             border-radius: 20px;
             padding: 22px;
             width: 100%;
             max-width: 480px;
-            margin-bottom: 25px;
-            margin-left: auto;
-            margin-right: auto;
+            margin: 0 auto 25px;
+            text-align: center;
         }
         .risk-card h3 {
             font-size: 20px;
             margin-bottom: 12px;
             color: #222;
-            text-align: center;
         }
         .risk-card p {
             font-size: 16px;
             color: #666;
             line-height: 1.6;
-            text-align: center;
         }
-
         .checkbox-container {
             display: flex;
             align-items: center;
             gap: 10px;
             width: 100%;
             max-width: 480px;
-            margin-bottom: 30px;
-            margin-left: auto;
-            margin-right: auto;
+            margin: 0 auto 30px;
             justify-content: center;
         }
         .checkbox {
@@ -125,15 +115,13 @@
             display: grid;
             place-items: center;
         }
-
         .button-group {
             display: flex;
             flex-direction: column;
             gap: 14px;
             width: 100%;
             max-width: 480px;
-            margin-left: auto;
-            margin-right: auto;
+            margin: 0 auto;
         }
         .btn {
             width: 100%;
@@ -153,69 +141,9 @@
             color: #fff;
         }
 
-        /* 密码弹窗 */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.45);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .modal {
-            width: 100%;
-            max-width: 300px;
-            background: #fff;
-            border-radius: 28px;
-            padding: 24px 20px;
-            margin: 0 auto;
-        }
-        .modal-title {
-            text-align: center;
-            font-size: 16px;
-            margin-bottom: 24px;
-            color: #111;
-        }
-        .pwd-box-wrap {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 24px;
-        }
-        .pwd-dot {
-            width: 20px;
-            height: 20px;
-            border: 1.2px solid #000;
-            border-radius: 50%;
-            background: transparent;
-            transition: all 0.2s ease;
-        }
-        .pwd-dot.active {
-            background-color: #000;
-            border-color: #000;
-        }
-        .real-pwd-input {
-            position: absolute;
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        .modal-single-btn {
-            width: 100%;
-            text-align: center;
-            padding: 10px 0 5px;
-        }
-        .cancel-text-btn {
-            background: transparent;
-            border: none;
-            color: #007aff;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        /* 安装中 */
-        .installing-status {
+        /* 安装状态 */
+        .installing-status,
+        .success-status {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -230,22 +158,11 @@
         .status-text {
             font-size: 19px;
             color: #1a1a1a;
-            text-align: center;
-        }
-
-        /* 安装成功 */
-        .success-status {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 20px;
-            margin-bottom: 60px;
         }
         .success-icon {
             width: 30px;
             height: 30px;
-            background-color: #34c759;
+            background: #34c759;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -253,148 +170,347 @@
             color: #fff;
             font-size: 16px;
         }
+
+        /* 底部按钮 - 强制横向不换行 */
         .bottom-buttons {
             position: fixed;
             bottom: 35px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            justify-content: center;
+            flex-direction: row;
+            flex-wrap: nowrap;
             gap: 15px;
+            width: max-content;
+            max-width: 90vw;
         }
         .bottom-btn {
-            padding: 14px 40px;
+            padding: 14px 28px;
             border-radius: 26px;
             border: none;
             font-size: 17px;
             cursor: pointer;
             background: #e8e8eb;
             color: #007aff;
+            white-space: nowrap;
+        }
+
+        /* 密码弹窗 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+        .modal {
+            width: 100%;
+            max-width: 320px;
+            background: #fff;
+            border-radius: 28px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+        .modal-title {
+            font-size: 17px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            outline: none;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+        .input-field:focus {
+            border-color: #007aff;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .modal-btn {
+            flex: 1;
+            padding: 12px 0;
+            border-radius: 26px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .modal-btn.primary {
+            background: #007aff;
+            color: #fff;
+        }
+        .modal-btn.secondary {
+            background: #e8e8eb;
+            color: #007aff;
+        }
+        .error-msg {
+            color: #ff3b30;
+            font-size: 14px;
+            min-height: 20px;
+            margin-bottom: 8px;
+        }
+
+        /* 历史记录底部抽屉 */
+        .history-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 200;
+        }
+        .history-sheet {
+            background: #fff;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px 20px 0 0;
+            padding: 24px 20px 30px;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+        }
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        .close-sheet-btn {
+            margin-top: 20px;
+            width: 100%;
+            background: #f0f0f5;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
-<!-- 第一页：未知应用风险页 -->
-<div id="page1">
-    <div class="app-icon"></div>
-    <div class="app-name">扣子</div>
-    <div class="install-source">安装来源：浏览器</div>
+    <!-- 第一页 -->
+    <div id="page1">
+        <div class="app-icon"></div>
+        <div class="app-name">扣子</div>
+        <div class="install-source">安装来源：浏览器</div>
 
-    <!-- 风险提示 全部居中 -->
-    <div class="risk-wrap">
-        <div class="risk-header">
-            <div class="risk-icon">!</div>
-            <div class="risk-title">发现未知应用</div>
+        <div class="risk-wrap">
+            <div class="risk-header">
+                <div class="risk-icon">!</div>
+                <div class="risk-title">发现未知应用</div>
+            </div>
+            <div class="risk-subtitle">该应用未备案</div>
         </div>
-        <div class="risk-subtitle">该应用未备案</div>
-    </div>
 
-    <div class="risk-card">
-        <h3>风险详情</h3>
-        <p>未查到此应用备案信息，来源未知，继续安装需要验证锁屏密码。</p>
-    </div>
-
-    <div class="checkbox-container">
-        <div class="checkbox">✓</div>
-        <span>已了解此应用存在风险</span>
-    </div>
-
-    <div class="button-group">
-        <button class="btn btn-gray">查找类似应用</button>
-        <button class="btn btn-blue" id="goPwd">仍然安装</button>
-        <button class="btn btn-gray">取消</button>
-    </div>
-</div>
-
-<!-- 第二页：安装中 -->
-<div id="page2" class="hidden">
-    <div class="app-icon"></div>
-    <div class="app-name">扣子</div>
-    <div class="install-source">安装来源：浏览器</div>
-
-    <div class="installing-status">
-        <div class="loading-gif"></div>
-        <div class="status-text">正在安装...</div>
-    </div>
-</div>
-
-<!-- 第三页：安装成功 -->
-<div id="page3" class="hidden">
-    <div class="app-icon"></div>
-    <div class="app-name">扣子</div>
-    <div class="install-source">安装来源：浏览器</div>
-
-    <div class="success-status">
-        <div class="success-icon">✓</div>
-        <div class="status-text">安装成功</div>
-    </div>
-
-    <div class="bottom-buttons">
-        <button class="bottom-btn">完成</button>
-        <button class="bottom-btn">探索更多精彩内容</button>
-    </div>
-</div>
-
-<!-- 密码弹窗 -->
-<div class="modal-overlay" id="pwdModal">
-    <div class="modal">
-        <div class="modal-title">请输入锁屏密码</div>
-        <div class="pwd-box-wrap">
-            <div class="pwd-dot"></div>
-            <div class="pwd-dot"></div>
-            <div class="pwd-dot"></div>
-            <div class="pwd-dot"></div>
-            <div class="pwd-dot"></div>
-            <div class="pwd-dot"></div>
+        <div class="risk-card">
+            <h3>风险详情</h3>
+            <p>未查到此应用备案信息，来源未知，继续安装需要设置安全密码。</p>
         </div>
-        <input type="number" class="real-pwd-input" id="pwdInput" maxlength="6" inputmode="numeric">
-        <div class="modal-single-btn">
-            <button class="cancel-text-btn" id="closePwd">取消</button>
+
+        <div class="checkbox-container">
+            <div class="checkbox">✓</div>
+            <span>已了解此应用存在风险</span>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-gray">查找类似应用</button>
+            <button class="btn btn-blue" id="goPwd">仍然安装</button>
+            <button class="btn btn-gray">取消</button>
         </div>
     </div>
-</div>
 
-<script>
-const page1 = document.getElementById('page1');
-const page2 = document.getElementById('page2');
-const page3 = document.getElementById('page3');
-const goPwd = document.getElementById('goPwd');
-const pwdModal = document.getElementById('pwdModal');
-const closePwd = document.getElementById('closePwd');
-const pwdInput = document.getElementById('pwdInput');
-const dots = document.querySelectorAll('.pwd-dot');
+    <!-- 第二页（安装中） -->
+    <div id="page2" class="hidden">
+        <div class="app-icon"></div>
+        <div class="app-name">扣子</div>
+        <div class="install-source">安装来源：浏览器</div>
+        <div class="installing-status">
+            <div class="loading-gif"></div>
+            <div class="status-text">正在安装...</div>
+        </div>
+    </div>
 
-goPwd.onclick = () => {
-    pwdModal.style.display = 'flex';
-    setTimeout(()=>pwdInput.focus(),100);
-};
+    <!-- 第三页（安装成功） -->
+    <div id="page3" class="hidden">
+        <div class="app-icon"></div>
+        <div class="app-name">扣子</div>
+        <div class="install-source">安装来源：浏览器</div>
+        <div class="success-status">
+            <div class="success-icon">✓</div>
+            <div class="status-text">安装成功</div>
+        </div>
+        <div class="bottom-buttons">
+            <button class="bottom-btn" id="doneBtn">完成</button>
+            <button class="bottom-btn" id="exploreBtn">探索更多精彩内容</button>
+        </div>
+    </div>
 
-closePwd.onclick = () => {
-    pwdModal.style.display = 'none';
-    pwdInput.value = '';
-    dots.forEach(d=>d.classList.remove('active'));
-};
+    <!-- 密码设置弹窗 -->
+    <div class="modal-overlay" id="pwdModal">
+        <div class="modal">
+            <div class="modal-title">设置安全密码</div>
+            <input type="password" class="input-field" id="pwd1" placeholder="请输入6-12位密码" maxlength="12" inputmode="numeric" autocomplete="off">
+            <input type="password" class="input-field" id="pwd2" placeholder="再次输入确认" maxlength="12" inputmode="numeric" autocomplete="off">
+            <div class="error-msg" id="pwdError"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" id="cancelPwd">取消</button>
+                <button class="modal-btn primary" id="confirmPwd">确认安装</button>
+            </div>
+        </div>
+    </div>
 
-pwdInput.oninput = ()=>{
-    let len = pwdInput.value.length;
-    dots.forEach((d,i)=>{
-        i < len ? d.classList.add('active') : d.classList.remove('active');
-    });
+    <!-- 历史记录抽屉 -->
+    <div id="historyDrawer" class="hidden history-overlay">
+        <div class="history-sheet">
+            <h3 style="text-align:center; margin-bottom:20px;">历史密码记录</h3>
+            <div id="historyList"></div>
+            <button class="close-sheet-btn" id="closeHistory">关闭</button>
+        </div>
+    </div>
 
-    if(len >= 6){
-        setTimeout(()=>{
-            pwdModal.style.display = 'none';
-            page1.classList.add('hidden');
-            page2.classList.remove('hidden');
-            setTimeout(()=>{
-                page2.classList.add('hidden');
-                page3.classList.remove('hidden');
-            },3000);
-        },200);
-    }
-};
-</script>
+    <script>
+        (function() {
+            // 初始化强制隐藏所有弹窗
+            document.getElementById('pwdModal').style.display = 'none';
+            document.getElementById('historyDrawer').classList.add('hidden');
 
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const page3 = document.getElementById('page3');
+            const goPwd = document.getElementById('goPwd');
+            const pwdModal = document.getElementById('pwdModal');
+            const pwd1 = document.getElementById('pwd1');
+            const pwd2 = document.getElementById('pwd2');
+            const pwdError = document.getElementById('pwdError');
+            const confirmPwd = document.getElementById('confirmPwd');
+            const cancelPwd = document.getElementById('cancelPwd');
+            const doneBtn = document.getElementById('doneBtn');
+            const exploreBtn = document.getElementById('exploreBtn');
+            const historyDrawer = document.getElementById('historyDrawer');
+            const historyList = document.getElementById('historyList');
+            const closeHistory = document.getElementById('closeHistory');
+
+            const STORAGE_KEY = 'app_install_pwd_history';
+
+            function getHistory() {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            }
+
+            function savePassword(pw) {
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                const time = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+                const history = getHistory();
+                history.push({ password: pw, time });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+            }
+
+            function renderHistory() {
+                const history = getHistory();
+                if (history.length === 0) {
+                    historyList.innerHTML = '<p style="text-align:center; color:#888;">暂无历史记录</p>';
+                } else {
+                    historyList.innerHTML = history.map(item =>
+                        `<div class="history-item">
+                            <span>密码：${item.password}</span>
+                            <span style="color:#888;">${item.time}</span>
+                        </div>`
+                    ).join('');
+                }
+            }
+
+            function showHistory() {
+                renderHistory();
+                historyDrawer.classList.remove('hidden');
+            }
+
+            function hideHistory() {
+                historyDrawer.classList.add('hidden');
+            }
+
+            // 打开密码弹窗
+            goPwd.addEventListener('click', () => {
+                pwdModal.style.display = 'flex';
+                setTimeout(() => pwd1.focus(), 100);
+            });
+
+            // 取消设置密码
+            cancelPwd.addEventListener('click', () => {
+                pwdModal.style.display = 'none';
+                pwd1.value = '';
+                pwd2.value = '';
+                pwdError.textContent = '';
+            });
+
+            // 确认密码
+            confirmPwd.addEventListener('click', () => {
+                const pw1 = pwd1.value.trim();
+                const pw2 = pwd2.value.trim();
+                if (pw1.length < 6) {
+                    pwdError.textContent = '密码至少需要6位';
+                    return;
+                }
+                if (pw1 !== pw2) {
+                    pwdError.textContent = '两次密码不一致';
+                    return;
+                }
+                savePassword(pw1);
+                pwdModal.style.display = 'none';
+                pwd1.value = '';
+                pwd2.value = '';
+                pwdError.textContent = '';
+
+                page1.classList.add('hidden');
+                page2.classList.remove('hidden');
+                setTimeout(() => {
+                    page2.classList.add('hidden');
+                    page3.classList.remove('hidden');
+                }, 3000);
+            });
+
+            // 完成按钮：查看历史密码
+            doneBtn.addEventListener('click', showHistory);
+
+            // 探索更多精彩内容：无实际功能（仅保留按钮）
+            exploreBtn.addEventListener('click', () => {
+                // 可以留空，或加个简单提示
+                // alert('更多精彩内容敬请期待');
+            });
+
+            // 关闭历史抽屉
+            closeHistory.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hideHistory();
+            });
+
+            // 点击遮罩关闭
+            historyDrawer.addEventListener('click', (e) => {
+                if (e.target === historyDrawer) {
+                    hideHistory();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
